@@ -1,45 +1,25 @@
-use std::collections::HashMap;
-use std::{
-    fs::File,
-    io::{self, BufRead, BufReader},
-};
+mod days;
+use std::fs;
 
-pub fn day1() -> io::Result<()> {
-    let file = File::open("data/day1.txt")?;
-    let reader = BufReader::new(file);
+use crate::days::Solution;
 
-    let mut num_to_count: HashMap<u32, usize> = HashMap::new();
-
-    for line in reader.lines() {
-        let line = line?;
-        let num: u32 = line.trim().parse().unwrap();
-
-        *num_to_count.entry(num).or_insert(0) += 1;
-    }
-
-    let mut counts: Vec<(u32, usize)> = num_to_count.into_iter().collect();
-
-    counts.sort_by_key(|a| a.1);
-
-    let mut rarest_prod: u32 = 1;
-    for (num, _) in counts.iter().take(3) {
-        rarest_prod *= num;
-    }
-
-    counts.sort_by_key(|a| std::cmp::Reverse(a.1));
-    let mut most_common_prod: u32 = 1;
-    for (num, _) in counts.iter().take(3) {
-        most_common_prod *= num;
-    }
-
-    println!("Product of most common nums: {most_common_prod}");
-    println!("Product of rarest nums: {rarest_prod}");
-
-    Ok(())
+pub fn parse_file(path: &str) -> String {
+    fs::read_to_string(path).expect("Failed to read input file!")
 }
 
-pub fn day2() {}
+pub fn print_sol(idx: u8, sol: &Solution) {
+    println!("Solution for day {idx}:");
+    println!("Part one: {}", sol.0);
+    println!("Part two: {}", sol.1);
+    println!("-----------------------------------------------------------------");
+}
 
 fn main() {
-    let _ = day1();
+    let input1 = parse_file("data/day01.txt");
+    let sol1 = days::day01::solve(&input1);
+    print_sol(1, &sol1);
+
+    let input2 = parse_file("data/day02.txt");
+    let sol2 = days::day02::solve(&input2);
+    print_sol(2, &sol2);
 }
