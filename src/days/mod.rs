@@ -10,3 +10,4 @@ impl<T: Display, U: Display> From<(T, U)> for Solution {
 
 pub mod day01;
 pub mod day02;
+pub mod day03;

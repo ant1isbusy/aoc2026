@@ -22,4 +22,8 @@ fn main() {
     let input2 = parse_file("data/day02.txt");
     let sol2 = days::day02::solve(&input2);
     print_sol(2, &sol2);
+
+    let input3 = parse_file("data/day03.txt");
+    let sol3 = days::day03::solve(&input3);
+    print_sol(3, &sol3);
 }
