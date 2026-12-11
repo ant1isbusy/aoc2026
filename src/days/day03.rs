@@ -1,16 +1,28 @@
 use super::Solution;
 
 pub fn solve(input: &str) -> Solution {
-    let mut vec: Vec<Vec<char>> = Vec::new();
+    let mut grid: Vec<Vec<char>> = Vec::new();
     for l in input.lines() {
         let chars: Vec<_> = l.chars().collect();
-        vec.push(chars);
+        grid.push(chars);
     }
+    let width = grid.len();
 
-    for i in 0..vec.len() {
-        for j in 0..vec[0].len() {
-            println!("{i}, {j}");
+    let mut square_count = 0u32;
+    for i in 0..width {
+        for j in 0..width {
+            if grid[i][j] != '#' {
+                continue;
+            }
+
+            // potential start of square found
+            // check each possible grid size
+            for w in 1..(width - std::cmp::max(i, j)) {
+                if let ('#', '#', '#') = (grid[i + w][j], grid[i][j + w], grid[i + w][j + w]) {
+                    square_count += 1;
+                }
+            }
         }
     }
-    (1, 1).into()
+    (square_count, 1).into()
 }
